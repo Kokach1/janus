@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/widget_background"
+    android:gravity="top">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="JANUS"
+            android:textColor="#CFBCFF"
+            android:textSize="14sp"
+            android:letterSpacing="0.2"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Today"
+            android:textColor="#9E99A6"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1AFFFFFF"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Period 1 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+        <TextView
+            android:id="@+id/period1_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="09:00"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period1_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <!-- Period 2 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+        <TextView
+            android:id="@+id/period2_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="10:00"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period2_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <!-- Period 3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+        <TextView
+            android:id="@+id/period3_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="11:05"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period3_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <!-- Period 4 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+        <TextView
+            android:id="@+id/period4_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="13:00"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period4_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <!-- Period 5 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+        <TextView
+            android:id="@+id/period5_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="14:00"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period5_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <!-- Period 6 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/period6_time"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="15:05"
+            android:textColor="#9E99A6"
+            android:textSize="10sp"/>
+        <TextView
+            android:id="@+id/period6_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="—"
+            android:textColor="#E6E0E9"
+            android:textSize="13sp"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+</LinearLayout>
