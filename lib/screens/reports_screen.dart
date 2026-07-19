@@ -58,9 +58,11 @@ class _ReportsScreenState extends State<ReportsScreen>
               style: Theme.of(context).textTheme.displaySmall?.copyWith(color: Colors.white),
             ),
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(44),
+              // A TabBar needs a full 48dp height; include vertical padding so
+              // it cannot overflow the SliverAppBar's bottom slot.
+              preferredSize: const Size.fromHeight(56),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Container(
                   decoration: BoxDecoration(
                     color: const Color(0xFF1E1C22),
