@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import '../models/subject.dart';
 import '../services/database_service.dart';
+import '../services/widget_service.dart';
 
 class SubjectProvider extends ChangeNotifier {
   final DatabaseService _db;
@@ -35,15 +36,18 @@ class SubjectProvider extends ChangeNotifier {
     );
     await _db.addSubject(subject);
     _loadSubjects();
+    WidgetService.updateWidget(_db);
   }
 
   Future<void> updateSubject(Subject subject) async {
     await _db.updateSubject(subject);
     _loadSubjects();
+    WidgetService.updateWidget(_db);
   }
 
   Future<void> deleteSubject(String id) async {
     await _db.deleteSubject(id);
     _loadSubjects();
+    WidgetService.updateWidget(_db);
   }
 }
