@@ -350,86 +350,133 @@ class _TimetableScreenState extends State<TimetableScreen>
       BuildContext context, int dayOfWeek, int periodIdx, List<Subject> subjects) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.surfaceContainer,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
-        return Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Assign Subject',
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(color: Colors.white),
+        return SafeArea(
+          top: false,
+          child: FractionallySizedBox(
+            heightFactor: 0.85,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                24,
+                24,
+                24,
+                24 + MediaQuery.of(ctx).padding.bottom,
               ),
-              const SizedBox(height: 8),
-              Text(
-                'Period ${periodIdx + 1} • ${Period.defaultPeriods[periodIdx].label}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Free period option
-              ListTile(
-                leading: const Icon(Icons.block, color: AppColors.outlineVariant),
-                title: const Text('Free Period', style: TextStyle(color: AppColors.onSurfaceVariant)),
-                onTap: () {
-                  context.read<TimetableProvider>().setEntry(dayOfWeek, periodIdx, null);
-                  Navigator.pop(ctx);
-                },
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-
-              if (subjects.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Center(
-                    child: Text(
-                      'No subjects added yet.\nGo to Subjects tab to add some.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                      ),
-                    ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Assign Subject',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(color: Colors.white),
                   ),
-                ),
-
-              ...subjects.map((subject) => ListTile(
-                    leading: Container(
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(subject.colorValue),
-                      ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Period ${periodIdx + 1} • ${Period.defaultPeriods[periodIdx].label}',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                  ),
+                  const SizedBox(height: 16),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.block,
+                      color: AppColors.outlineVariant,
                     ),
-                    title: Text(subject.name, style: const TextStyle(color: AppColors.onSurface)),
-                    subtitle: subject.teacherName != null
-                        ? Text(subject.teacherName!,
-                            style: const TextStyle(color: AppColors.onSurfaceVariant, fontSize: 12))
-                        : null,
-                    trailing: Text(
-                      subject.shortName,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: Color(subject.colorValue),
-                        fontWeight: FontWeight.w700,
-                      ),
+                    title: const Text(
+                      'Free Period',
+                      style: TextStyle(color: AppColors.onSurfaceVariant),
                     ),
                     onTap: () {
                       context
                           .read<TimetableProvider>()
-                          .setEntry(dayOfWeek, periodIdx, subject.id);
+                          .setEntry(dayOfWeek, periodIdx, null);
                       Navigator.pop(ctx);
                     },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  )),
-              const SizedBox(height: 16),
-            ],
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  Expanded(
+                    child: subjects.isEmpty
+                        ? Center(
+                            child: Text(
+                              'No subjects added yet.\nGo to Subjects tab to add some.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: AppColors.onSurfaceVariant,
+                                  ),
+                            ),
+                          )
+                        : ListView.builder(
+                            padding: const EdgeInsets.only(top: 8),
+                            itemCount: subjects.length,
+                            itemBuilder: (context, index) {
+                              final subject = subjects[index];
+                              return ListTile(
+                                leading: Container(
+                                  width: 12,
+                                  height: 12,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(subject.colorValue),
+                                  ),
+                                ),
+                                title: Text(
+                                  subject.name,
+                                  style: const TextStyle(
+                                    color: AppColors.onSurface,
+                                  ),
+                                ),
+                                subtitle: subject.teacherName != null
+                                    ? Text(
+                                        subject.teacherName!,
+                                        style: const TextStyle(
+                                          color: AppColors.onSurfaceVariant,
+                                          fontSize: 12,
+                                        ),
+                                      )
+                                    : null,
+                                trailing: Text(
+                                  subject.shortName,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelSmall
+                                      ?.copyWith(
+                                        color: Color(subject.colorValue),
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                                onTap: () {
+                                  context
+                                      .read<TimetableProvider>()
+                                      .setEntry(
+                                        dayOfWeek,
+                                        periodIdx,
+                                        subject.id,
+                                      );
+                                  Navigator.pop(ctx);
+                                },
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
+            ),
           ),
         );
       },

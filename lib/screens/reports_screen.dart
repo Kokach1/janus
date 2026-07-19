@@ -223,30 +223,50 @@ class _ReportsScreenState extends State<ReportsScreen>
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Row(
-                                      children: [
-                                        Container(
-                                          width: 8,
-                                          height: 8,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Color(subject.colorValue),
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 8,
+                                            height: 8,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: Color(subject.colorValue),
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          subject.name,
-                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                            color: AppColors.onSurface,
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              subject.name,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                    color: AppColors.onSurface,
+                                                  ),
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                    Text(
-                                      total > 0 ? '$attended/$total ($pct%)' : 'No data',
-                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                        color: isLow ? AppColors.error : AppColors.onSurfaceVariant,
-                                        fontWeight: FontWeight.w600,
+                                    const SizedBox(width: 12),
+                                    Flexible(
+                                      child: Text(
+                                        total > 0
+                                            ? '$attended/$total ($pct%)'
+                                            : 'No data',
+                                        textAlign: TextAlign.end,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: isLow
+                                                  ? AppColors.error
+                                                  : AppColors.onSurfaceVariant,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
                                     ),
                                   ],

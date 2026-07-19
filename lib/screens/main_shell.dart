@@ -32,8 +32,8 @@ class _MainShellState extends State<MainShell> {
         index: _currentIndex,
         children: _screens,
       ),
-      extendBody: true,
-      // Removed BackdropFilter - replaced with solid semi-transparent color
+      // Keep page content above the solid navigation bar so list items remain reachable.
+      extendBody: false,
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: const Color(0xFF0F0D13),
